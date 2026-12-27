@@ -4,15 +4,14 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-
 from app.routes import (
     auth,
     eval,
     restaurants,
     cart,
     orders,
+    chat
 )
-
 from app.mcp_server.server import mcp, create_mcp_app
 
 
@@ -28,7 +27,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Twiggy Genie API",
     version="1.0.0",
-    lifespan=lifespan,
+    lifespan=lifespan
 )
 
 
@@ -37,7 +36,7 @@ app.add_middleware(
     allow_origins=[settings.FRONTEND_URL],
     allow_credentials=True,
     allow_methods=["*"],
-    allow_headers=["*"],
+    allow_headers=["*"]
 )
 
 
@@ -46,11 +45,14 @@ app.include_router(eval.router)
 app.include_router(restaurants.router)
 app.include_router(cart.router)
 app.include_router(orders.router)
+app.include_router(chat.router)
 
 
 @app.get("/")
 def root():
-    return {"message": "Welcome to Twiggy Genie API"}
+    return {
+        "message": "Welcome to Twiggy Genie API"
+    }
 
 
 @app.get("/api/health")

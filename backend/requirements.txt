@@ -16,3 +16,4 @@ email-validator
 pytest
 pytest-asyncio
 alembic
+groq

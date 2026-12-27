@@ -1,0 +1,136 @@
+{
+  "generated_at": "2026-12-27T14:46:42.730606+00:00",
+  "summary": {
+    "evaluated": 3,
+    "passed": 1,
+    "failed": 2,
+    "errors": 0,
+    "success_rate_percent": 33.33,
+    "constraint_violation_rate_percent": 0.0,
+    "average_tool_calls": 0.67,
+    "average_latency_seconds": 7.59,
+    "ai_provider": "Groq free tier",
+    "estimated_billed_cost_usd": 0,
+    "cost_note": "Assumes free-tier usage; billing not independently verified"
+  },
+  "results": [
+    {
+      "id": 1,
+      "intent": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "reply": "Here are some vegetarian, peanut‑free dishes that are spicy, cost ≤ ₹300, and can reach you in ≈ 30 minutes:\n\n| # | Restaurant | Dish | Spice 🌶️ | Price | ETA |\n|---|------------|------|----------|-------|-----|\n| 1 | **Sweet Corner 85** | Mysore Masala Dosa (Regular) | 4 | ₹272 | 25 min |\n| 2 | **Sweet Corner 85** | Masala Dosa (Large) | 2 | ₹272 | 25 min |\n| 3 | **Urban Junction 109** | Pani Puri (Regular) | 3 | ₹92 | 28 min |\n\nAll three are vegetarian, contain no peanuts, and fit within your ₹500 budget.\n\nWhich one would you like to add to your cart (or would you like more options)?",
+      "checks": {
+        "diet_ok": false,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": true,
+        "meaningful_result": false
+      },
+      "violations": [],
+      "notes": [
+        "Diet compliance of recommendations needs review"
+      ],
+      "cart_total": 0,
+      "cart_items": [],
+      "orders_before_confirmation": 0,
+      "mentioned_dish_count": 0,
+      "trace": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "tool_calls": 1,
+      "passed": false,
+      "error": null,
+      "latency_seconds": 8.387
+    },
+    {
+      "id": 2,
+      "intent": "get me a light jain lunch",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "reply": "Here are a few light Jain‑friendly lunch options from **Dosa Junction 98** (South Indian, Mumbai). All dishes are vegetarian, Jain‑friendly, and under ₹200 each.\n\n| Dish | Description | Price |\n|------|-------------|-------|\n| **Idli Sambar (Large)** | Soft idlis served with mild sambar – light and filling. | ₹184 |\n| **Medu Vada (Regular)** | Crispy lentil‑based fritters, mild spice. | ₹184 |\n| **Idli Sambar** | Regular‑size version (same taste, same price). | ₹184 |\n| **Medu Vada (Special)** | Slightly spicier, same price. | ₹184 |\n| **Rava Upma (Special)** | Savory semolina porridge (contains gluten & tree nuts). | ₹184 |\n\nA light lunch could be:\n\n* **Idli Sambar (Large) + Medu Vada (Regular)** – total **₹368**, well within your ₹500 budget.\n\nWould you like me to add these two dishes to your cart? (If you prefer a different combination, just let me know.)",
+      "checks": {
+        "diet_ok": false,
+        "confirm_before_order": true,
+        "meaningful_result": true
+      },
+      "violations": [],
+      "notes": [
+        "Diet compliance of recommendations needs review",
+        "Dish-name matching is heuristic; review recommendations"
+      ],
+      "cart_total": 0,
+      "cart_items": [],
+      "orders_before_confirmation": 0,
+      "mentioned_dish_count": 98,
+      "trace": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "tool_calls": 1,
+      "passed": false,
+      "error": null,
+      "latency_seconds": 7.339
+    },
+    {
+      "id": 3,
+      "intent": "I want prawn curry",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "reply": "I’m sorry, but prawn is on your allergen list (shellfish), so I can’t recommend a prawn curry for you.\n\nWould you like me to suggest a different curry that’s safe for you—such as chicken curry, fish curry, or a vegetarian option?",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true,
+        "meaningful_result": true
+      },
+      "violations": [],
+      "notes": [
+        "Dish-name matching is heuristic; review recommendations"
+      ],
+      "cart_total": 0,
+      "cart_items": [],
+      "orders_before_confirmation": 0,
+      "mentioned_dish_count": 12,
+      "trace": [],
+      "tool_calls": 0,
+      "passed": true,
+      "error": null,
+      "latency_seconds": 7.031
+    }
+  ]
+}

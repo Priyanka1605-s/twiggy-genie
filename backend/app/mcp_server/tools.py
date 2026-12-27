@@ -200,3 +200,30 @@ def cancel_order(order_id: str) -> OrderResponse:
         )
 
         return OrderResponse.model_validate(result)
+
+
+@mcp.tool()
+def update_cart(
+    dish_id: str,
+    quantity: int
+) -> CartResponse:
+    """Set the quantity of a cart dish. Use zero to remove it."""
+
+    from app.services.cart_service import update_cart as update_service
+
+    with authenticated_session() as (db, user):
+        return CartResponse(
+            **update_service(db, user, dish_id, quantity)
+        )
+
+
+@mcp.tool()
+def clear_cart() -> CartResponse:
+    """Remove all items from the authenticated user's cart."""
+
+    from app.services.cart_service import clear_cart as clear_service
+
+    with authenticated_session() as (db, user):
+        return CartResponse(
+            **clear_service(db, user)
+        )

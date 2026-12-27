@@ -1,4 +1,4 @@
-
+﻿
 from pathlib import Path
 from functools import lru_cache
 from pydantic import Field
@@ -8,6 +8,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 class Settings(BaseSettings):
+    GROQ_API_KEY: str = ""
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
     APP_NAME: str = "Twiggy Genie"
     APP_ENV: str = "development"
 
@@ -36,3 +38,4 @@ def get_settings():
 
 
 settings = get_settings()
+
