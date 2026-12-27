@@ -334,3 +334,29 @@ Priyanka
 GitHub: https://github.com/Priyanka1605-s
 
 Built for the Round 2 AI Engineer Hackathon.
+
+## Live Deployment
+
+| Resource | URL |
+|---|---|
+| Frontend | https://twiggy-genie-oiga.vercel.app |
+| Backend | https://twiggy-genie-backend-66qc.onrender.com |
+| API Documentation | https://twiggy-genie-backend-66qc.onrender.com/docs |
+| Remote MCP | https://twiggy-genie-backend-66qc.onrender.com/mcp |
+| Evaluation Token | https://twiggy-genie-backend-66qc.onrender.com/api/eval/token |
+| Health Check | https://twiggy-genie-backend-66qc.onrender.com/api/health |
+
+### Production MCP Verification
+
+- Authentication: PASSED
+- Remote MCP initialization: PASSED
+- Tool discovery: 10 tools
+- View cart: PASSED
+- Restaurant search: PASSED
+
+Run the production smoke test using:
+
+    python backend/test_remote_mcp.py
+
+The backend uses Render's free tier. Initial requests may experience cold-start delays.
+
